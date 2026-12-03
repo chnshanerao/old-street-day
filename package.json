@@ -1,0 +1,14 @@
+{
+  "name": "old-street-presentation-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test tests/timing-engine.test.js tests/working-memory-engine.test.js tests/build.test.js",
+    "test:integration": "node --test tests/server.test.js",
+    "check": "node --check build.mjs && node --check dev-server.mjs && node --check src/app.js && node --check src/scene.js && node --check src/timing-engine.js && node --check src/working-memory-engine.js"
+  }
+}

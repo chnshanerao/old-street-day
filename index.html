@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="老街的一天 · 短时呈现工程验证台。仅验证流程与浏览器时序，不是认知测评。">
+  <title>老街的一天 · 呈现验证台</title>
+  <link rel="stylesheet" href="/src/styles.css">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="老街的一天首页"><span class="seal" aria-hidden="true">老街</span><span>老街的一天<small>一日一铺，一街烟火</small></span></a>
+    <div class="edition"><span class="status-dot"></span>工程验证 · 四关预览<span class="edition-divider">/</span><span id="chapter-label">清晨备料</span></div>
+  </header>
+  <main class="workspace">
+    <section class="introduction" aria-labelledby="page-title">
+      <p class="eyebrow">THE OLD STREET / PRESENTATION LAB</p>
+      <h1 id="page-title">一闪之间，<br>也要有据可循。</h1>
+      <p class="lead">先把每一次呈现记清楚，<br>再慢慢把老街的故事讲好。</p>
+      <div class="chapter-note"><span id="chapter-number" class="chapter-number">01</span><div><strong id="chapter-name">清晨，开铺之前</strong><p id="chapter-steps">注视 · 闪现 · 遮挡 · 作答</p></div></div>
+      <ol class="how-to">
+        <li><span>一</span><div><strong>先准备屏幕</strong><p>采样浏览器帧回调间隔，估计本次运行节奏。</p></div></li>
+        <li><span>二</span><div><strong id="task-heading">试一轮备料</strong><p id="task-copy">看清案板上的东西，再点选刚才看到的那样。</p></div></li>
+        <li><span>三</span><div><strong>检查真实记录</strong><p>试试暂停与长帧，确认受影响的尝试不混入有效记录。</p></div></li>
+      </ol>
+      <aside class="scope-note"><span class="note-mark" aria-hidden="true">＊</span><p><strong>这是验证台，不是正式测评。</strong>固定演示序列，没有自适应评分，也不推断认知能力。仅在内存记录，刷新即清除。</p></aside>
+    </section>
+
+    <section id="phone-column" class="phone-column" aria-label="清晨备料交互预览">
+      <div class="chapter-switch" role="group" aria-label="选择工程预览关卡">
+        <button id="chapter-one" type="button" aria-pressed="true"><span>01</span> 清晨备料</button>
+        <button id="chapter-two" type="button" aria-pressed="false"><span>02</span> 开门迎客</button>
+        <button id="chapter-three" type="button" aria-pressed="false"><span>03</span> 赶集闹市</button>
+        <button id="chapter-four" type="button" aria-pressed="false"><span>04</span> 记账算钱</button>
+      </div>
+      <div class="phone">
+        <div class="phone-top"><span>老街 · 早点铺</span><span class="phone-top-right"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2" stroke="currentColor"/></svg> <span id="time-of-day">清晨</span></span></div>
+        <div class="shop-canopy" aria-hidden="true"></div>
+        <div class="shop-header"><span class="shop-rule"></span><h2 id="shop-title">清晨备料</h2><span class="shop-rule"></span></div>
+        <div class="player-status"><span id="trial-progress">开店前 · 试试手</span><button id="pause-button" class="text-button" disabled>歇一会儿</button></div>
+        <div class="stage-wrap" id="stage-wrap">
+          <canvas id="scene" width="720" height="560" role="img" aria-label="早点铺案板，等待开始"></canvas>
+          <div id="direction-buttons" class="direction-buttons" role="group" aria-label="选择刚才人影出现的方向" hidden>
+            <button type="button" data-direction="0" aria-label="上方"><span aria-hidden="true">↑</span>上</button>
+            <button type="button" data-direction="1" aria-label="右上方"><span aria-hidden="true">↗</span>右上</button>
+            <button type="button" data-direction="2" aria-label="右方"><span aria-hidden="true">→</span>右</button>
+            <button type="button" data-direction="3" aria-label="右下方"><span aria-hidden="true">↘</span>右下</button>
+            <button type="button" data-direction="4" aria-label="下方"><span aria-hidden="true">↓</span>下</button>
+            <button type="button" data-direction="5" aria-label="左下方"><span aria-hidden="true">↙</span>左下</button>
+            <button type="button" data-direction="6" aria-label="左方"><span aria-hidden="true">←</span>左</button>
+            <button type="button" data-direction="7" aria-label="左上方"><span aria-hidden="true">↖</span>左上</button>
+          </div>
+          <button id="direction-not-seen" type="button" class="not-seen-button direction-not-seen" aria-label="人影方向没看清" hidden disabled>没看清</button>
+          <div class="stage-overlay" id="stage-overlay" hidden>
+            <span class="overlay-symbol" aria-hidden="true">〰</span><h3 id="overlay-title">歇一会儿</h3><p id="overlay-copy">准备好以后再继续。</p>
+          </div>
+          <span class="stage-corner corner-tl" aria-hidden="true"></span><span class="stage-corner corner-tr" aria-hidden="true"></span><span class="stage-corner corner-bl" aria-hidden="true"></span><span class="stage-corner corner-br" aria-hidden="true"></span>
+        </div>
+        <div class="player-message"><h3 id="player-heading">看清，再点一下</h3><p id="player-copy">东西闪过后，选出刚才看到的那样。</p></div>
+        <div class="player-actions">
+          <div id="answer-buttons" class="answer-buttons" hidden>
+            <button class="answer-button" data-choice="0"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M13 47C13 29 31 12 50 12S87 29 87 47C87 61 13 61 13 47Z" fill="#f4e7cf" stroke="#403c32" stroke-width="3"/><path d="M50 15 37 35M50 15 52 35M50 15 65 35" fill="none" stroke="#74664e" stroke-width="2.5" stroke-linecap="round"/></svg><span>包子</span></button>
+            <button class="answer-button" data-choice="1"><svg viewBox="0 0 100 72" aria-hidden="true"><path d="M32 59C20 53 38 11 48 13S46 65 32 59Z" fill="#d7a35a" stroke="#514334" stroke-width="3"/><path d="M53 59C41 53 59 11 69 13S67 65 53 59Z" fill="#d7a35a" stroke="#514334" stroke-width="3"/></svg><span>油条</span></button>
+            <button id="central-not-seen" type="button" class="not-seen-button" aria-label="中央货品没看清" hidden disabled>没看清</button>
+          </div>
+          <button id="primary-button" class="primary-button">准备屏幕<span aria-hidden="true"> →</span></button>
+          <button id="memory-go" type="button" class="memory-go" hidden disabled aria-label="相同客人，点一下算盘"><svg viewBox="0 0 116 70" aria-hidden="true"><rect x="5" y="5" width="106" height="60" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 28h96M25 10v50M47 10v50M69 10v50M91 10v50" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="25" cy="19" rx="8" ry="4"/><ellipse cx="47" cy="19" rx="8" ry="4"/><ellipse cx="69" cy="19" rx="8" ry="4"/><ellipse cx="91" cy="19" rx="8" ry="4"/><ellipse cx="25" cy="38" rx="8" ry="4"/><ellipse cx="47" cy="48" rx="8" ry="4"/><ellipse cx="69" cy="38" rx="8" ry="4"/><ellipse cx="91" cy="48" rx="8" ry="4"/></g></svg><span id="memory-go-label">同一位 · 点算盘</span></button>
+          <p id="direction-step" class="direction-step" hidden><strong id="direction-step-title">货品已记下</strong><span>请在上方八个圈里<br>点一下人影刚才的位置</span></p>
+        </div>
+        <div class="phone-bottom"><span id="player-footer">慢慢来，作答不限时间</span><button id="finish-button" class="text-button" hidden>结束本轮</button></div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </div>
+      <p class="preview-caption"><span class="caption-line"></span>交互预览 · 非微信真机<span class="caption-line"></span></p>
+    </section>
+
+    <aside class="lab-panel" aria-labelledby="lab-title">
+      <div class="panel-heading"><div><p class="eyebrow">OBSERVATION DESK</p><h2 id="lab-title">呈现观察台</h2></div><span id="run-state" class="state-badge">待准备</span></div>
+      <div class="timing-strip" aria-label="当前任务阶段"><span data-phase="fixation">注视</span><i>›</i><span data-phase="stimulus">闪现</span><i>›</i><span data-phase="mask">遮挡</span><i>›</i><span data-phase="response">作答</span></div>
+      <div class="readout"><span id="duration-label">目标请求时长</span><strong><span id="requested-readout">270</span><small>ms</small></strong><p id="planned-readout">准备屏幕后，换算为整数帧</p></div>
+      <dl class="metrics"><div><dt>回调节奏估计</dt><dd id="refresh-readout">待采样</dd></div><div><dt>计划呈现帧数</dt><dd id="frames-readout">—</dd></div><div><dt>最近目标回调间隔</dt><dd id="observed-readout">—</dd></div><div><dt>有效作答 / 已记录尝试</dt><dd id="valid-readout">0 / 0</dd></div></dl>
+      <fieldset id="settings" class="lab-settings"><legend>工程参数</legend><label for="duration-select">目标请求时长<select id="duration-select"><option value="100">100 ms · 短时验证</option><option value="270" selected>270 ms · 备料起点</option><option value="500">500 ms · 慢速检查</option></select></label><label for="count-select">本轮逻辑题数<select id="count-select"><option value="4">4 题 · 验证轮</option><option value="8">8 题 · 八方向检查</option><option value="1">1 题 · 单次检查</option></select></label><label id="distractor-settings" for="distractor-select" hidden>静止干扰数量<select id="distractor-select" disabled><option value="12">12 片 · 疏</option><option value="24" selected>24 片 · 中</option><option value="36">36 片 · 密 / 混合轮廓</option></select></label></fieldset>
+      <p id="welcome-note" class="welcome-note" hidden>迎客默认 8 题、500 ms，只用于检查双任务流程，不从备料演示推算阈值。李婶订货留待记忆环节联调。</p>
+      <p id="dual-summary" class="dual-summary" hidden>迎客有效完成 0 题 · 两步匹配 0 题</p>
+      <p id="memory-summary" class="dual-summary" hidden>记账尚无完整有效段。</p>
+      <button id="simulate-button" class="secondary-button">下一次闪现模拟长帧</button><p class="simulation-note" id="simulation-note">仅用于验证作废与补测，每题最多补测一次。</p>
+      <div class="records-heading"><h3>尝试记录</h3><button id="export-button" class="text-button" disabled>导出 JSON ↗</button></div>
+      <div id="records" class="records"><p class="empty-state">案板还空着。<br>开始一轮，记录就会出现在这里。</p></div>
+      <div class="record-actions"><button id="calibrate-button" class="text-button">重新采样屏幕</button><button id="clear-button" class="text-button" disabled>清除记录</button></div>
+      <div class="measurement-note"><strong>软件时序 ≠ 物理呈现精度</strong><p>记录的是 requestAnimationFrame 回调间隔，不是实测屏幕亮起时长。长帧门限暂设为采样帧间隔的 1.75 倍，仅用于工程检查；微信真机与测量有效性尚未验证。</p></div>
+    </aside>
+  </main>
+  <footer class="site-footer"><span>老街的一天 · 工程验证 0.1</span><span>不上传数据 · 不调用麦克风 · 不生成能力结论</span></footer>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
